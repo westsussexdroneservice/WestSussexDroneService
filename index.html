@@ -623,7 +623,7 @@ input::placeholder,textarea::placeholder{color:#8496a8}
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 28px 40px;">
         <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 18px; border-top: 1px solid #d5dde3;">
           <h3 style="margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -0.01em;">Insurance &amp; qualification</h3>
-          <p id="insuranceNote" style="margin: 0; font-size: 15px; line-height: 1.55; color: #4a5866;">Drone Visuals holds a UK CAA Flyer ID and Operator ID and is qualified to fly commercially.</p>
+          <p id="insuranceNote" style="margin: 0; font-size: 15px; line-height: 1.55; color: #4a5866;">Drone Visuals holds a UK CAA Flyer ID and Operator ID, is qualified to fly commercially, and is fully insured with Coverdrone: £2 million public, products and aviation liability, including invasion of privacy and data liability. Proof of cover is available on request.</p>
         </div>
         <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 18px; border-top: 1px solid #d5dde3;">
           <h3 style="margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -0.01em;">Weather</h3>
@@ -1090,17 +1090,6 @@ input::placeholder,textarea::placeholder{color:#8496a8}
       if (status){ status.innerHTML = 'Sorry, that did not send. Please email <a href="mailto:queries@dronevisuals.co.uk" style="color:#3ddbc4; font-weight:600;">queries@dronevisuals.co.uk</a> or call 07984&nbsp;164149.'; status.style.color = '#3ddbc4'; }
     });
   });
-})();
-// Insurance line: the insurance statement only appears from 5 December 2026 (UK date), when the policy starts.
-(function(){
-  var el = document.getElementById('insuranceNote');
-  if (!el) return;
-  var today;
-  try { today = new Intl.DateTimeFormat('en-CA', {timeZone:'Europe/London', year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date()); }
-  catch (e) { var d = new Date(); today = d.getFullYear() + '-' + ('0'+(d.getMonth()+1)).slice(-2) + '-' + ('0'+d.getDate()).slice(-2); }
-  if (today >= '2026-12-05') {
-    el.textContent = 'Drone Visuals holds a UK CAA Flyer ID and Operator ID, is qualified to fly commercially, and is fully insured, with public, products and aviation liability cover that includes invasion of privacy and data liability.';
-  }
 })();
 // Terms view: "#terms" (or any "#terms-..." section) shows the terms page; anything else shows the main site.
 (function(){
